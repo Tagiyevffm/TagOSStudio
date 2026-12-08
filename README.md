@@ -1,5 +1,9 @@
 # TagOS Studio — README
 
+[![CI](https://github.com/Tagiyevffm/TagOSStudio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Tagiyevffm/TagOSStudio/actions/workflows/ci.yml)
+[![Release](https://github.com/Tagiyevffm/TagOSStudio/actions/workflows/release.yml/badge.svg)](https://github.com/Tagiyevffm/TagOSStudio/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 TagOS Studio is a local-first Windows 11 desktop **Personal Developer Command Center**: it keeps your projects, terminals, AI conversations, notes, release preparation and Autopilot task runs in one place, backed by SQLite on your own machine.
 
 - **Stack:** React 18 + TypeScript + Vite + Tailwind + Zustand · Tauri 2 (Rust) · SQLite (rusqlite) · Windows Credential Manager
@@ -44,6 +48,25 @@ Development commands:
 | `npx tauri dev` | Full application with hot-reload |
 | `npm test` | Vitest + Testing Library |
 | `npm run icon:gen` | Regenerates the app icon set (from `logo.png`) |
+
+## CI / releases
+
+Two GitHub Actions workflows run on `windows-latest`:
+
+| Workflow | Trigger | What it does |
+| --- | --- | --- |
+| `ci.yml` | push or pull request to `main`, manual run | type check, frontend tests, Rust tests, production bundle; on `main` pushes it also builds the NSIS installer and keeps it as a 14-day artifact |
+| `release.yml` | tag `v*` | checks the tag against `src-tauri/tauri.conf.json`, builds the installer, and publishes a GitHub Release with the installer and portable exe |
+
+Release checklist — bump the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` together, then:
+
+```powershell
+git commit -am "Release 1.0.1"
+git tag v1.0.1
+git push origin main --tags
+```
+
+A tag that does not match the configured version fails the release workflow before the build starts.
 
 ## Configuration
 
