@@ -130,3 +130,11 @@ This round addressed three user-reported gaps plus a background-mode request, an
 4. `cargo test` — 38 tests, all passing (added agent parsing/path-sandbox tests).
 5. `npx tauri build` — release binary and NSIS installer rebuilt successfully.
 
+## 7. CI/CD automation
+
+- `.github/workflows/ci.yml` — runs on every push/PR to `main` (and manually) on `windows-latest`: `npm ci`, `tsc --noEmit`, 25 Vitest tests, 38 Rust tests, production bundle. On `main` pushes a second job builds the NSIS installer and uploads the executable + installer as a 14-day artifact.
+- `.github/workflows/release.yml` — runs on `v*` tags: refuses to build when the tag does not equal `src-tauri/tauri.conf.json`'s version, then builds the installer and publishes a GitHub Release with the installer and portable exe plus generated release notes.
+- Both workflows pin Node 20, stable Rust via `dtolnay/rust-toolchain`, and cache Cargo with `Swatinem/rust-cache` (`src-tauri -> target`).
+- The release workflow is intentionally unsigned; the release body tells users SmartScreen may warn.
+- First CI run (commit `2c11b54`) finished green: test job and installer job both passed, and the `tagos-studio-windows-installer` artifact (7 411 212 bytes) was uploaded — [run 47991687867](https://github.com/Tagiyevffm/TagOSStudio/actions/runs/47991687867). The release workflow has not run yet; it activates with the first `v*` tag.
+

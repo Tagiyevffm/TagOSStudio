@@ -103,7 +103,20 @@ Verified window state with `EnumWindows`/`IsWindowVisible` on the real `Tauri Wi
 
 UI navigation beyond the Dashboard was not driven by synthetic input on this machine (synthetic mouse input is not reliable in this session), so the remaining modules — including the new terminal layouts and agent step UI — are covered by type checks, unit tests and the Rust tests listed above rather than by recorded click-throughs.
 
-## 8. Not verified in this environment
+## 8. GitHub Actions
+
+The workflows are committed and the first run executed on GitHub's `windows-latest` runners:
+
+| Workflow | Trigger | Result |
+| --- | --- | --- |
+| CI | push `2c11b54` to `main` | **success** — Tests (Windows) and Windows installer jobs both green |
+| Release | tag `v*` | not executed yet (no tag pushed) |
+
+Run: https://github.com/Tagiyevffm/TagOSStudio/actions/runs/47991687867
+
+- Tests job: `npm ci`, `tsc --noEmit`, 25 frontend tests, 38 Rust tests and the production bundle all succeeded on the runner.
+- Installer job: `npx tauri build` succeeded; artifact `tagos-studio-windows-installer` (7 411 212 bytes, executable + NSIS installer) uploaded with 14-day retention.
+## 9. Not verified in this environment
 
 - A real AI round-trip with tools: no Ollama, LM Studio or API key is configured on this machine. The streaming client, tool parser, path sandbox and cancellation paths are covered by Rust unit tests and type-checked UI code.
 - A real GitHub draft release: no token was provided. The request builder, token handling and confirmation gate are unit-tested up to the HTTP call.
