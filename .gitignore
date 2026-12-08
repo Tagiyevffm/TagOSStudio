@@ -1,0 +1,25 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.vite/
+coverage/
+scripts/icon-source.png
+src-tauri/icon-source.png
+
+# Local application data (never commit databases or secrets)
+*.db
+*.db-wal
+*.db-shm
+*.before-restore-*.db
+storage.json
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# OS noise
+Thumbs.db
+.DS_Store

@@ -1,0 +1,11 @@
+pub mod agent;
+pub mod autopilot;
+pub mod ai;
+pub mod credential;
+pub mod detector;
+pub mod git;
+pub mod logging;
+pub mod monitor;
+pub mod paths;
+pub mod shell;
+pub mod terminal;
